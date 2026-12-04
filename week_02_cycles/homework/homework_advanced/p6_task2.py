@@ -30,40 +30,46 @@
 #   2.6. Вернуть True, если хотя бы один из двух сотрудников — senior.
 
 def hw_2_1_category(exp: int, perf: int) -> str:
-    """Вернуть 'senior', 'middle' или 'junior'."""
-    # TODO: реализовать
-    pass
+    """Возвращает 'senior', 'middle' или 'junior'."""
+    if exp >= 5 and perf >= 80:
+        return "senior"
+    elif exp >= 2 and perf >= 60:
+        return "middle"
+    else:
+        return "junior"
 
 
 def hw_2_2_bonus(exp: int, perf: int) -> int:
-    """Вернуть процент премии (0/10/15/20/30)."""
-    # TODO: реализовать
-    pass
+    """Возвращает процент премии (0/10/15/20/30)."""
+    if hw_2_1_category(exp, perf) == "senior":
+        if perf >= 95:
+            return 30
+        return 20
+    elif hw_2_1_category(exp, perf) == "middle":
+        if perf >= 75:
+            return 15
+        return 10
+    return 0
 
 
 def hw_2_3_valid(exp: int, perf: int) -> bool:
-    """Вернуть True, если стаж и оценка корректны."""
-    # TODO: реализовать
-    pass
+    """Возвращает True, если стаж и оценка корректны."""
+    return exp >= 0 and 0 <= perf <= 100
 
 
 def hw_2_4_line(exp: int, perf: int) -> str:
-    """Вернуть 'категория:премия'."""
-    # TODO: реализовать
-    pass
+    """Возвращает 'категория:премия'."""
+    return f"{hw_2_1_category(exp, perf)}:{hw_2_2_bonus(exp, perf)}"
 
 
 def hw_2_5_big_bonus(exp: int, perf: int) -> bool:
-    """Вернуть True, если премия > 15."""
-    # TODO: реализовать
-    pass
+    """Возвращает True, если премия > 15."""
+    return hw_2_2_bonus(exp, perf) > 15
 
 
-def hw_2_6_any_senior(a_exp: int, a_perf: int,
-                     b_exp: int, b_perf: int) -> bool:
-    """Вернуть True, если хотя бы один — senior."""
-    # TODO: реализовать
-    pass
+def hw_2_6_any_senior(a_exp: int, a_perf: int, b_exp: int, b_perf: int) -> bool:
+    """Возвращает True, если хотя бы один — senior."""
+    return hw_2_1_category(a_exp, a_perf) == "senior" or hw_2_1_category(b_exp, b_perf) == "senior"
 
 
 # ============================================================
