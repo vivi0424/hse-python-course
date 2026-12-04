@@ -25,45 +25,43 @@ import re
 
 
 def hw_3_1_date(line: str) -> str:
-    """Вернуть дату (до первого '|')."""
-    # TODO: реализовать
-    pass
+    """Возвращает дату (до первого '|')."""
+    return line.split('|')[0]
 
 
 def hw_3_2_level(line: str) -> str:
-    """Вернуть уровень (вторая часть)."""
-    # TODO: реализовать
-    pass
+    """Возвращает уровень (вторая часть)."""
+    return line.split('|')[1]
 
 
 def hw_3_3_message(line: str) -> str:
-    """Вернуть сообщение (третья часть)."""
-    # TODO: реализовать
-    pass
+    """Возвращает сообщение (третья часть)."""
+    return line.split('|')[2]
 
 
 def hw_3_4_well_formed(line: str) -> bool:
-    """Вернуть True, если ровно три непустые части."""
-    # TODO: реализовать
-    pass
-
+    """Возвращает True, если ровно три непустые части."""
+    parts = line.split('|')
+    return len(parts) == 3 and all(parts)
 
 def hw_3_5_is_alert(line: str) -> bool:
-    """Вернуть True, если уровень 'ERROR' или 'WARN'."""
-    # TODO: реализовать
-    pass
+    """Возвращает True, если уровень 'ERROR' или 'WARN'."""
+    level = hw_3_2_level(line)
+    return level == "ERROR" or level == "WARN"
 
 
 def hw_3_6_date_ok(line: str) -> bool:
-    """Вернуть True, если дата вида YYYY-MM-DD."""
-    # TODO: реализовать
-    pass
+    """Возвращает True, если дата вида YYYY-MM-DD."""
+    date = hw_3_1_date(line).split()[0]
+    return re.fullmatch(r"\d{4}-\d{2}-\d{2}", date) is not None
 
 
 def hw_3_7_normalize(line: str) -> str:
-    """Вернуть нормализованный лог."""
-    # TODO: реализовать
-    pass
+    """Возвращает нормализованный лог."""
+    date = hw_3_1_date(line)
+    level = hw_3_2_level(line).upper()
+    message = hw_3_3_message(line).lower()
+    return f"{date}|{level}|{message}"
 
 
 # ============================================================
