@@ -27,33 +27,45 @@ import re
 
 
 def hw_1_1_login_ok(login: str) -> bool:
-    """Вернуть True, если логин корректен."""
-    # TODO: реализовать
-    pass
+    """Возвращает True, если логин корректен."""
+    return 3 <= len(login) <= 20 and ' ' not in login
+    
 
 
 def hw_1_2_email_ok(email: str) -> bool:
-    """Вернуть True, если email подходит под шаблон."""
-    # TODO: реализовать
-    pass
+    """Возвращает True, если email подходит под шаблон."""
+    return bool(re.fullmatch(r"\w+@\w+\.[a-z]{2,3}", email))
 
 
 def hw_1_3_age_ok(age: int) -> bool:
-    """Вернуть True, если 18 <= age <= 120."""
-    # TODO: реализовать
-    pass
+    """Возвращает True, если 18 <= age <= 120."""
+    return 18 <= age <= 120
 
 
 def hw_1_4_all_ok(login: str, email: str, age: int) -> bool:
-    """Вернуть True, если все поля корректны."""
-    # TODO: реализовать
-    pass
+    """Возвращает True, если все поля корректны."""
+    return hw_1_1_login_ok(login) and hw_1_2_email_ok(email) and hw_1_3_age_ok(age)
 
 
 def hw_1_5_first_error(login: str, email: str, age: int) -> str:
-    """Вернуть текст первой ошибки или 'ok'."""
-    # TODO: реализовать
-    pass
+    """Возвращает текст первой ошибки или 'ok'."""
+    if not hw_1_1_login_ok(login):
+        if login == "":
+            return "empty login"
+        elif len(login) < 3:
+            return "short login"
+        elif len(login) > 20:
+            return "long login"
+        elif ' ' in login:
+            return "space in login"
+    if not hw_1_2_email_ok(email):
+        return "bad email"
+    if not hw_1_3_age_ok(age):
+        if age < 18:
+            return "too young"
+        else:
+            return "too old"
+    return "ok"
 
 
 # ============================================================
