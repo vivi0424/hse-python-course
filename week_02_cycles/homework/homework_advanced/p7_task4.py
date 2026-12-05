@@ -13,28 +13,33 @@
 
 
 def names(cart):
-    # TODO
-    pass
+    """Возвращает список названий товаров."""
+    return [item[0] for item in cart]
 
 
 def total(cart):
-    # TODO
-    pass
+    """Возвращает общую стоимость корзины (цена * количество)."""
+    return sum(item[1] * item[2] for item in cart)
 
 
 def expensive(cart):
-    # TODO
-    pass
+    """Возвращает список товаров дороже 100 (по цене за штуку)."""
+    return [item for item in cart if item[1] > 100]
 
 
 def sorted_by_position_cost(cart):
-    # TODO
-    pass
+    """Возвращает список кортежей (название, стоимость позиции), отсортированных по стоимости по убыванию."""
+    result = []
+    for item in cart:
+        name = item[0]
+        cost = item[1] * item[2]
+        result.append((name, cost))
+    return sorted(result, key=lambda x: x[1], reverse=True)
 
 
 def position_costs(cart):
-    # TODO
-    pass
+    """Возвращает dict: {название: стоимость позиции}."""
+    return {item[0]: item[1] * item[2] for item in cart}
 
 
 if __name__ == "__main__":

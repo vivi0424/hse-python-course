@@ -15,28 +15,29 @@
 
 
 def filter_outliers(temps):
-    # TODO
-    pass
+    """Возвращает список температур без выбросов."""
+    return [t for t in temps if -50 <= t <= 50]
 
 
 def normalized(temps):
-    # TODO
-    pass
+    """Возвращает список "нормализованных" значений."""
+    avg = sum(temps) / len(temps)
+    return [t - avg for t in temps]
 
 
 def negative_indices(temps):
-    # TODO
-    pass
+    """Возвращает список индексов, где температура отрицательная."""
+    return [i for i, t in enumerate(temps) if t < 0]
 
 
 def negative_dict(temps):
-    # TODO
-    pass
+    """Возвращает словарь {индекс: температура} только для отрицательных температур."""
+    return {i: t for i, t in enumerate(temps) if t < 0}
 
 
 def sorted_by_abs(temps):
-    # TODO
-    pass
+    """Возвращает список температур, отсортированных по abs."""
+    return sorted(temps, key=abs)
 
 
 if __name__ == "__main__":

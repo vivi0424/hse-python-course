@@ -15,28 +15,35 @@
 
 
 def snapshots(start, deltas):
-    # TODO
-    pass
+    """Возвращает список снапшотов состояния после каждого шага (включая начальное значение)."""
+    snapshots_list = [start]
+    current = start
+    for delta in deltas:
+        current += delta
+        snapshots_list.append(current)
+    return snapshots_list
 
 
 def positive_snapshots(start, deltas):
-    # TODO
-    pass
+    """Возвращает список только положительных снапшотов."""
+    return [s for s in snapshots(start, deltas) if s > 0]
 
 
 def changes(start, deltas):
-    # TODO
-    pass
+    """Возвращает список пар (шаг, значение) для снапшотов, где значение изменилось относительно предыдущего."""
+    snap = snapshots(start, deltas)
+    return [(i, snap[i]) for i in range(1, len(snap)) if snap[i] != snap[i - 1]]
 
 
 def unique_values(start, deltas):
-    # TODO
-    pass
+    """Возвращает множество уникальных значений снапшотов."""
+    return set(snapshots(start, deltas))
 
 
 def min_max(start, deltas):
-    # TODO
-    pass
+    """Возвращает кортеж (max, min) значений снапшотов."""
+    snap = snapshots(start, deltas)
+    return (max(snap), min(snap))
 
 
 if __name__ == "__main__":
