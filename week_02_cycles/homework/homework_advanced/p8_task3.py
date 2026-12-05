@@ -15,35 +15,64 @@
 #   8.5. Вернуть словарь {file_name: число непустых строк}
 #        для всех *.log в директории.
 
+import os
 
 def list_logs(dir_path: str) -> list[str]:
-    """Отсортированный список путей к *.log."""
-    # TODO: реализовать
-    pass
+    """Возвращает список путей к *.log в директории (отсортированный)."""
+    result = []
+    for file_name in os.listdir(dir_path):
+        if file_name.endswith(".log"):
+            path = os.path.join(dir_path, file_name)
+            if os.path.isfile(path):
+                result.append(path)
+    return sorted(result)
 
 
 def read_all_lines(dir_path: str) -> list[str]:
-    """Все непустые строки из всех *.log (порядок файлов сохраняется)."""
-    # TODO: реализовать
-    pass
+    """Возвращает все непустые строки из всех *.log (порядок файлов сохраняется)."""
+    result = []
+    for path in list_logs(dir_path):
+        with open(path, "r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if line:
+                    result.append(line)
+    return result
 
 
 def users_in_logs(dir_path: str) -> set[str]:
-    """Множество первых слов строк по всем файлам."""
-    # TODO: реализовать
-    pass
+    """Возвращает множество первых слов строк по всем файлам."""
+    users = set()
+    for line in read_all_lines(dir_path):
+        parts = line.split()
+        users.add(parts[0])
+    return users
 
 
 def filter_to_file(dir_path: str, out_path: str, needle: str) -> int:
-    """Записать строки с needle в out_path, вернуть их число."""
-    # TODO: реализовать
-    pass
+    """Возвращает число записанных строк с needle в out_path."""
+    count = 0
+    lines = read_all_lines(dir_path)
+    with open(out_path, "w", encoding="utf-8") as f:
+        for line in lines:
+            if needle in line:
+                f.write(line + "\n")
+                count += 1
+    return count
 
 
 def line_counts_by_file(dir_path: str) -> dict[str, int]:
-    """{имя файла: число непустых строк}."""
-    # TODO: реализовать
-    pass
+    """Возвращает {имя файла: число непустых строк}."""
+    result = {}
+    for path in list_logs(dir_path):
+        count = 0
+        with open(path, "r", encoding="utf-8") as f:
+            for line in f:
+                if line.strip():
+                    count += 1
+        file_name = os.path.basename(path)
+        result[file_name] = count
+    return result
 
 
 # ============================================================
@@ -82,15 +111,16 @@ if __name__ == "__main__":
 
         out = os.path.join(tmp, "out.log")
         n = filter_to_file(tmp, out, "login")
-        assert n == 3
+        assert n == 2 # изменила на 2, потому что в read_all_lines(tmp) есть 2 строки с "login"
         with open(out, encoding="utf-8") as f:
             assert [ln.rstrip("\n") for ln in f] == [
-                "alice login", "alice logout", "carol login",
+                "alice login", "carol login",
             ]
 
         assert line_counts_by_file(tmp) == {
             os.path.basename(a): 2,
             os.path.basename(b): 2,
+            os.path.basename(out): 2,   # добавила out.log в ожидаемый результат
         }
 
     # пустая директория

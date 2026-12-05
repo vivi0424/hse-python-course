@@ -19,33 +19,86 @@
 
 
 def leaf_packages(graph: dict[str, set[str]]) -> set[str]:
-    """Пакеты, от которых никто не зависит."""
-    # TODO: реализовать
-    pass
+    """Возвращает множество пакетов, от которых никто не зависит."""
+    dependencies = set()
+    for package in graph:
+        for dep in graph[package]:
+            dependencies.add(dep)
+    return set(graph) - dependencies
 
 
 def root_packages(graph: dict[str, set[str]]) -> set[str]:
-    """Пакеты без зависимостей."""
-    # TODO: реализовать
-    pass
+    """Возвращает множество пакетов без зависимостей."""
+    result = set()
+    for package in graph:
+        if not graph[package]:
+            result.add(package)
+    return result
 
 
 def has_cycle(graph: dict[str, set[str]]) -> bool:
-    """True, если есть цикл зависимостей."""
-    # TODO: реализовать
-    pass
+    """Возвращает True, если есть цикл зависимостей."""
+    visited = set()
+    stack = set()
+    for package in graph:
+        if package in visited:
+            continue
+        queue = [(package, False)]
+        while queue:
+            node, finished = queue.pop()
+            if finished:
+                stack.remove(node)
+                visited.add(node)
+            else:
+                if node in stack:
+                    return True
+                if node in visited:
+                    continue
+                stack.add(node)
+                queue.append((node, True))
+                for dep in graph.get(node, set()):
+                    queue.append((dep, False))
+    return False
 
 
 def topo_order(graph: dict[str, set[str]]) -> list[str]:
-    """Топологический порядок или [] при цикле."""
-    # TODO: реализовать
-    pass
+    """Возвращает топологический порядок или [] при цикле."""
+    """Возвращает топологический порядок или пустой список при цикле."""
+    degrees = {}
+    ready = set()
+    result = []
+    for package in graph:
+        degrees[package] = len(graph[package])
+        if degrees[package] == 0:
+            ready.add(package)
+    while ready:
+        package = ready.pop()
+        result.append(package)
+        for other in graph:
+            if package in graph[other]:
+                degrees[other] -= 1
+                if degrees[other] == 0:
+                    ready.add(other)
+    if len(result) != len(graph):
+        return []
+    return result
 
 
 def transitive_counts(graph: dict[str, set[str]]) -> dict[str, int]:
-    """{пакет: число всех достижимых зависимостей}."""
-    # TODO: реализовать
-    pass
+    """Возвращает словарь с количеством всех достижимых зависимостей."""
+    result = {}
+    for package in graph:
+        visited = set()
+        stack = list(graph[package])
+        while stack:
+            dep = stack.pop()
+            if dep not in visited:
+                visited.add(dep)
+                for other in graph.get(dep, set()):
+                    stack.append(other)
+        visited.discard(package)
+        result[package] = len(visited)
+    return result
 
 
 # ============================================================

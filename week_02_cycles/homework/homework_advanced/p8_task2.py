@@ -19,33 +19,48 @@
 
 
 def all_ids(events: list[tuple[int, int, str]]) -> set[int]:
-    """Множество всех event_id."""
-    # TODO: реализовать
-    pass
+    """Возвращает множество всех event_id."""
+    return {event[0] for event in events}
 
 
 def best_priority(events: list[tuple[int, int, str]]) -> dict[int, int]:
-    """{event_id: максимальный приоритет}."""
-    # TODO: реализовать
-    pass
+    """Возвращает словарь {event_id: лучший приоритет}."""
+    result = {}
+    for event_id, priority, payload in events:
+        if event_id not in result:
+            result[event_id] = priority
+        elif priority > result[event_id]:
+            result[event_id] = priority
+    return result
 
 
 def unique_events(events: list[tuple[int, int, str]]) -> list[tuple[int, int, str]]:
-    """Уникальные события с лучшим приоритетом в порядке первого появления."""
-    # TODO: реализовать
-    pass
+    """Возвращает список уникальных событий с лучшим приоритетом в порядке первого появления."""
+    seen = {}
+    for event in events:
+        event_id, priority, payload = event
+        if event_id not in seen or seen[event_id][0] < priority:
+            seen[event_id] = (priority, payload)
+    return [(event_id, priority, payload) for event_id, (priority, payload) in seen.items()]
 
 
 def top_event(events: list[tuple[int, int, str]]) -> tuple[int | None, str | None]:
-    """(event_id, payload) события с максимальным приоритетом."""
-    # TODO: реализовать
-    pass
+    """Возвращает кортеж (event_id, payload) события с максимальным приоритетом среди уникальных; при равенстве — меньший event_id. Если событий нет — (None, None)."""
+    if not events:
+        return (None, None)
+    max_event = max(events, key=lambda e: (e[1], -e[0]))
+    return (max_event[0], max_event[2])
 
 
 def payload_id_counts(events: list[tuple[int, int, str]]) -> dict[str, int]:
-    """{payload: число уникальных id} в порядке первого появления payload."""
-    # TODO: реализовать
-    pass
+    """Возвращает словарь {payload: количество уникальных id}, у которых этот payload; порядок ключей — по первому появлению."""
+    unique = unique_events(events)
+    counts = {}
+    for event_id, priority, payload in unique:
+        if payload not in counts:
+            counts[payload] = 0
+        counts[payload] += 1
+    return counts
 
 
 # ============================================================
