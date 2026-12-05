@@ -25,51 +25,53 @@
 #        положительное нечётное, отрицательное не делящееся на 3.
 
 def hw_4_1_pos_even(x: int) -> bool:
-    """Вернуть True, если x > 0 и x % 2 == 0."""
-    # TODO: реализовать
-    pass
+    """Возвращает True, если x > 0 и x % 2 == 0."""
+    return x > 0 and x % 2 == 0
 
 
 def hw_4_2_neg_div3(x: int) -> bool:
-    """Вернуть True, если x < 0 и x % 3 == 0."""
-    # TODO: реализовать
-    pass
+    """Возвращает True, если x < 0 и x % 3 == 0."""
+    return x < 0 and x % 3 == 0
 
 
 def hw_4_3_is_zero(x: int) -> bool:
-    """Вернуть True, если x == 0."""
-    # TODO: реализовать
-    pass
+    """Возвращает True, если x == 0."""
+    return x == 0
 
 
 def hw_4_4_describe(x: int) -> str:
-    """Вернуть описание значения."""
-    # TODO: реализовать
-    pass
+    """Возвращает описание значения."""
+    if hw_4_1_pos_even(x):
+        return "positive even"
+    elif hw_4_2_neg_div3(x):
+        return "negative div3"
+    elif hw_4_3_is_zero(x):
+        return "zero"
+    else:
+        return "negative not div3" if x < 0 else "positive odd"
 
 
 def hw_4_5_all_positive(values: list[int]) -> bool:
-    """Вернуть True, если все значения > 0."""
-    # TODO: реализовать
-    pass
+    """Возвращает True, если все значения > 0."""
+    return all(x > 0 for x in values)
 
 
 def hw_4_6_has_zero(values: list[int]) -> bool:
-    """Вернуть True, если есть хотя бы один 0."""
-    # TODO: реализовать
-    pass
+    """Возвращает True, если есть хотя бы один 0."""
+    return any(hw_4_3_is_zero(x) for x in values)
 
 
 def hw_4_7_all_valid(values: list[int]) -> bool:
-    """Вернуть True, если все значения корректны."""
-    # TODO: реализовать
-    pass
+    """Возвращает True, если все значения корректны."""
+    return all(hw_4_1_pos_even(x) or hw_4_2_neg_div3(x) or hw_4_3_is_zero(x) for x in values)
 
 
 def hw_4_8_first_bad(values: list[int]) -> int | None:
-    """Вернуть первое плохое значение или None."""
-    # TODO: реализовать
-    pass
+    """Возвращает первое плохое значение или None."""
+    for x in values:
+        if not (hw_4_1_pos_even(x) or hw_4_2_neg_div3(x) or hw_4_3_is_zero(x)):
+            return x
+    return None
 
 
 # ============================================================
