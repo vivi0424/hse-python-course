@@ -25,51 +25,47 @@ import re
 
 
 def hw_5_1_keys(data: str) -> list[str]:
-    """Вернуть список ключей."""
-    # TODO: реализовать
-    pass
+    """Возвращает список ключей."""
+    return [k for k, v in (item.split("=") for item in data.split(";"))]
 
 
 def hw_5_2_values(data: str) -> list[str]:
-    """Вернуть список значений."""
-    # TODO: реализовать
-    pass
+    """Возвращает список значений."""
+    return [v for k, v in (item.split("=") for item in data.split(";"))]
 
 
 def hw_5_3_all_nonempty(data: str) -> bool:
-    """Вернуть True, если все значения непустые."""
-    # TODO: реализовать
-    pass
+    """Возвращает True, если все значения непустые."""
+    return all(bool(v) for v in hw_5_2_values(data))
 
 
 def hw_5_4_keys_latin(data: str) -> bool:
-    """Вернуть True, если все ключи — только латинские буквы/цифры."""
-    # TODO: реализовать
-    pass
+    """Возвращает True, если все ключи — только латинские буквы/цифры."""
+    return all(re.fullmatch(r"[a-zA-Z0-9]+", k) for k in hw_5_1_keys(data))
 
 
 def hw_5_5_has_digit(data: str) -> bool:
-    """Вернуть True, если есть хотя бы одна цифра."""
-    # TODO: реализовать
-    pass
+    """Возвращает True, если есть хотя бы одна цифра."""
+    return re.search(r"\d", data) is not None
 
 
 def hw_5_6_port_ok(data: str) -> bool:
-    """Вернуть True, если port задан числом."""
-    # TODO: реализовать
-    pass
+    """Возвращает True, если port задан числом."""
+    config = hw_5_8_to_dict(data)
+    port = config.get("port", "")
+    return re.fullmatch(r"\d+", port) is not None
 
 
 def hw_5_7_host_ok(data: str) -> bool:
-    """Вернуть True, если host непустой и без пробелов."""
-    # TODO: реализовать
-    pass
+    """Возвращает True, если host непустой и без пробелов."""
+    config = hw_5_8_to_dict(data)
+    host = config.get("host", "")
+    return bool(host) and " " not in host
 
 
 def hw_5_8_to_dict(data: str) -> dict[str, str]:
-    """Вернуть словарь пар ключ=значение."""
-    # TODO: реализовать
-    pass
+    """Возвращает словарь пар ключ=значение."""
+    return {k: v for k, v in (item.split("=") for item in data.split(";"))}
 
 
 # ============================================================
