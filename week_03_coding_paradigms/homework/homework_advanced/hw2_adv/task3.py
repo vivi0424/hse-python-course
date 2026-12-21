@@ -32,27 +32,40 @@ import seaborn as sns
 
 
 def hw_3_1_scatter_by_category(df: pd.DataFrame):
-    """Построить диаграмму рассеяния с раскраской hue='category' и вернуть ax."""
-    # TODO: реализовать
-    pass
+    """Строит диаграмму рассеяния с раскраской hue='category' и возвращает ax."""
+    fig, ax = plt.subplots()
+    sns.scatterplot(data=df, x="price", y="revenue", hue="category", ax=ax)
+    ax.set_title("Price vs Revenue")
+    return ax
 
 
 def hw_3_2_city_boxplot(df: pd.DataFrame):
-    """Построить boxplot выручки по городам и вернуть ax."""
-    # TODO: реализовать
-    pass
+    """Строит boxplot выручки по городам и вернуть ax."""
+    fig, ax = plt.subplots()
+    sns.boxplot(data=df, x="city", y="revenue", ax=ax)
+    ax.set_title("Revenue by City")
+    ax.set_ylabel("Revenue")
+    return ax
 
 
 def hw_3_3_dashboard(df: pd.DataFrame):
-    """Построить панель (1, 2) с суммой по городам и гистограммой, вернуть (fig, axes)."""
-    # TODO: реализовать
-    pass
+    """Строит панель (1, 2) с суммой по городам и гистограммой, возвращает (fig, axes)."""
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4))
+    city_revenue = df.groupby("city")["revenue"].sum()
+    axes[0].bar(city_revenue.index, city_revenue.values)
+    axes[0].set_title("Total by City")
+    axes[1].hist(df["revenue"])
+    axes[1].set_title("Revenue Hist")
+    fig.tight_layout()
+    return fig, axes
 
 
 def hw_3_4_export_dashboard(df: pd.DataFrame, out_path: str) -> int:
-    """Сохранить дашборд в out_path (dpi=120), закрыть фигуру и вернуть размер файла."""
-    # TODO: реализовать
-    pass
+    """Сохраняет дашборд в out_path (dpi=120), закрывает фигуру и возвращает размер файла."""
+    fig, axes = hw_3_3_dashboard(df)
+    fig.savefig(out_path, dpi=120)
+    plt.close(fig)
+    return os.path.getsize(out_path)
 
 
 # ============================================================
