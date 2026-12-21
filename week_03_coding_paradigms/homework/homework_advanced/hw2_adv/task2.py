@@ -28,9 +28,11 @@ import pandas as pd
 
 
 def hw_2_1_prepare_orders(df: pd.DataFrame) -> pd.DataFrame:
-    """Заполнить NaN в 'discount' нулями и добавить столбец 'net'."""
-    # TODO: реализовать
-    pass
+    """Заполняет NaN в 'discount' нулями и добавляет столбец 'net'."""
+    df = df.copy()
+    df["discount"] = df["discount"].fillna(0.0)
+    df["net"] = df["price"] * df["qty"] * (1 - df["discount"] / 100)
+    return df
 
 
 def hw_2_2_filter_paid(
@@ -38,27 +40,45 @@ def hw_2_2_filter_paid(
     allowed_cities: list[str],
     min_net: float,
 ) -> pd.DataFrame:
-    """Оставить оплаченные заказы в allowed_cities с net >= min_net."""
-    # TODO: реализовать
-    pass
+    """Оставляет оплаченные заказы в allowed_cities с net >= min_net."""
+    df = df.copy()
+    paid = df["status"] == "paid"
+    cities = df["city"].isin(allowed_cities)
+    revenue = df["net"] >= min_net
+    return df[paid & cities & revenue]
 
 
 def hw_2_3_category_report(df: pd.DataFrame) -> pd.DataFrame:
-    """Сформировать сводку по категориям для оплаченных заказов."""
-    # TODO: реализовать
-    pass
+    """Формирует сводку по категориям для оплаченных заказов."""
+    paid = df[df["status"] == "paid"]
+    report = paid.groupby("category").agg(
+        orders=("order_id", "count"),
+        total_net=("net", "sum"),
+        avg_net=("net", "mean"),
+    ).round(2)
+    return report.sort_values("total_net", ascending=False)
 
 
 def hw_2_4_city_revenue_share(df: pd.DataFrame) -> dict[str, float]:
-    """Вернуть словарь {city: процент от оплаченной выручки}."""
-    # TODO: реализовать
-    pass
+    """Возвращает словарь {city: процент от оплаченной выручки}."""
+    paid = df[df["status"] == "paid"]
+    total_revenue = paid["net"].sum()
+    if total_revenue == 0:
+        result = {}
+        for city in df["city"].unique():
+            result[city] = 0.0
+        return result
+    city_revenue = paid.groupby("city")["net"].sum()
+    city_shares = city_revenue / total_revenue * 100
+    return city_shares.round(2).to_dict()
 
 
 def hw_2_5_worst_cancel_category(df: pd.DataFrame) -> str:
-    """Вернуть категорию с максимальной долей заказов со статусом 'cancelled'."""
-    # TODO: реализовать
-    pass
+    """Возвращает категорию с максимальной долей заказов со статусом 'cancelled'."""
+    cancelled = df[df["status"] == "cancelled"].groupby("category").size()
+    total = df.groupby("category").size()
+    share = (cancelled / total).fillna(0)
+    return share.idxmax()
 
 
 # ============================================================
