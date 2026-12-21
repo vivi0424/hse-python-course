@@ -34,33 +34,62 @@ import statistics
 
 
 def hw_4_1_letter_grade(score: int) -> str:
-    """Вернуть буквенную оценку A/B/C/F или выбросить ValueError."""
-    # TODO: реализовать
-    pass
+    """Возвращает буквенную оценку A/B/C/F или выбросить ValueError."""
+    if score < 0 or score > 100:
+        raise ValueError("Invalid score")
+    if score >= 85:
+        return "A"
+    elif score >= 70:
+        return "B"
+    elif score >= 50:
+        return "C"
+    else:
+        return "F"
 
 
 def hw_4_2_score_stats(raw_json: str) -> dict:
-    """Распарсить JSON и вернуть {'count': ..., 'mean': ..., 'median': ...}."""
-    # TODO: реализовать
-    pass
+    """Возвращает количество баллов, среднее значение и медиану."""
+    data = json.loads(raw_json)
+    scores = []
+    for item in data:
+        if "score" in item:
+            scores.append(item["score"])
+    if not scores:
+        return {"count": 0, "mean": 0.0, "median": 0.0}
+    mean = round(float(statistics.mean(scores)), 2)
+    median = round(float(statistics.median(scores)), 2)
+    return {"count": len(scores), "mean": mean, "median": median}
 
 
 def hw_4_3_grade_distribution(raw_json: str) -> dict[str, int]:
-    """Вернуть словарь частот буквенных оценок."""
-    # TODO: реализовать
-    pass
+    """Возвращает словарь частот буквенных оценок."""
+    data = json.loads(raw_json)
+    grades = []
+    for item in data:
+        if "score" in item:
+            grade = hw_4_1_letter_grade(item["score"])
+            grades.append(grade)
+    return dict(Counter(grades))
 
 
 def hw_4_4_audit_sample(raw_json: str, k: int, seed: int = 42) -> list[str]:
-    """Выбрать k имён студентов через random.Random(seed).sample."""
-    # TODO: реализовать
-    pass
+    """Выбирает случайных студентов для перепроверки работ."""
+    data = json.loads(raw_json)
+    names = []
+    for item in data:
+        if "student" in item:
+            names.append(item["student"])
+    if k > len(names):
+        return names
+    return random.Random(seed).sample(names, k)
 
 
 def hw_4_5_build_report(raw_json: str) -> str:
-    """Сформировать итоговую JSON-строку с ключами 'grades' и 'stats'."""
-    # TODO: реализовать
-    pass
+    """Формирует итоговую JSON-строку с ключами 'grades' и 'stats'."""
+    grades = hw_4_3_grade_distribution(raw_json)
+    stats = hw_4_2_score_stats(raw_json)
+    report = {"grades": grades, "stats": stats}
+    return json.dumps(report, sort_keys=True)
 
 
 # ============================================================
