@@ -28,43 +28,64 @@
 
 class Book:
     def __init__(self, title: str, author: str, year: int, genre: str):
-        # TODO: реализовать
-        pass
+        """Создает книгу с указанными атрибутами."""
+        if year < 1450 or year > 2100:
+            raise ValueError("bad year")
+        self.title = title
+        self.author = author
+        self.year = year
+        self.genre = genre
+        self.is_borrowed = False
 
     def __str__(self) -> str:
-        # TODO: реализовать
-        pass
+        """Возвращает строковое представление книги в формате "<title> — <author> (<year>)"."""
+        return f"{self.title} — {self.author} ({self.year})"
 
 
 class Library:
     def __init__(self):
-        # TODO: реализовать
-        pass
+        """Создает пустую библиотеку."""
+        self.books = []
 
     def add_book(self, book: Book) -> None:
-        """Добавить книгу в фонд библиотеки."""
-        # TODO: реализовать
-        pass
+        """Добавляет книгу в фонд библиотеки."""
+        self.books.append(book)
 
     def find_by_author(self, author: str) -> list[Book]:
-        """Вернуть список книг указанного автора (без учёта регистра)."""
-        # TODO: реализовать
-        pass
+        """Возвращает список книг указанного автора без учёта регистра."""
+        result = []
+        for book in self.books:
+            if book.author.lower() == author.lower():
+                result.append(book)
+        return result
 
     def borrow(self, title: str) -> Book:
-        """Выдать книгу по названию или выбросить LookupError / ValueError."""
-        # TODO: реализовать
-        pass
+        """Выдаёт книгу по названию или выбрасывает исключение."""
+        for book in self.books:
+            if book.title == title:
+                if book.is_borrowed:
+                    raise ValueError("already borrowed")
+                book.is_borrowed = True
+                return book
+        raise LookupError("not found")
 
     def return_book(self, title: str) -> None:
-        """Вернуть книгу в библиотеку или выбросить LookupError."""
-        # TODO: реализовать
-        pass
+        """Возвращает книгу в библиотеку или выбрасывает LookupError."""
+        for book in self.books:
+            if book.title == title:
+                book.is_borrowed = False
+                return
+        raise LookupError("not found")
 
     def available_by_genre(self) -> dict[str, int]:
-        """Вернуть словарь {genre: количество доступных книг}."""
-        # TODO: реализовать
-        pass
+        """Возвращает словарь с количеством доступных книг по жанрам."""
+        available_books = {}
+        for book in self.books:
+            if not book.is_borrowed:
+                if book.genre not in available_books:
+                    available_books[book.genre] = 0
+                available_books[book.genre] += 1
+        return available_books
 
 
 # ============================================================
