@@ -30,33 +30,82 @@
 
 
 def hw_3_1_parse_tx(line: str) -> dict:
-    """Распарсить и провалидировать строку транзакции или выбросить ValueError."""
-    # TODO: реализовать
-    pass
+    """Возвращает словарь с полями транзакции или выбрасывает ValueError."""
+    parts = line.split(";")
+    if len(parts) != 4:
+        raise ValueError("bad format")
+    tx_id, user, tx_type, amount = parts
+    try:
+        tx_id = int(tx_id)
+    except ValueError:
+        raise ValueError("bad id")
+    if tx_id <= 0:
+        raise ValueError("bad id")
+    user = user.strip()
+    if not user:
+        raise ValueError("empty user")
+    if tx_type not in {"DEPOSIT", "WITHDRAW"}:
+        raise ValueError("bad type")
+    try:
+        amount = float(amount)
+    except ValueError:
+        raise ValueError("bad amount")
+    if not amount > 0:
+        raise ValueError("bad amount")
+    return {"id": tx_id, "user": user, "type": tx_type, "amount": amount}
 
 
 def hw_3_2_check_tx(line: str) -> str:
-    """Вернуть 'ok' или сообщение первой ошибки ValueError."""
-    # TODO: реализовать
-    pass
+    """Возвращает 'ok' или сообщение первой ошибки ValueError."""
+    try:
+        hw_3_1_parse_tx(line)
+        return "ok"
+    except ValueError as e:
+        return str(e)
 
 
 def hw_3_3_parse_batch(lines: list[str]) -> tuple[list[dict], list[tuple[int, str]]]:
-    """Разделить пакет строк на валидные транзакции и список ошибок (idx, msg)."""
-    # TODO: реализовать
-    pass
+    """Разделяет строки на валидные транзакции и список ошибок."""
+    valid_txs = []
+    errors = []
+    for i, line in enumerate(lines):
+        try:
+            tx = hw_3_1_parse_tx(line)
+            valid_txs.append(tx)
+        except ValueError as e:
+            errors.append((i, str(e)))
+    return valid_txs, errors
 
 
 def hw_3_4_compute_balances(txs: list[dict]) -> dict[str, float]:
-    """Посчитать балансы пользователей без ограничения на овердрафт."""
-    # TODO: реализовать
-    pass
-
+    """Считает балансы пользователей без ограничения на овердрафт."""
+    balances = {}
+    for tx in txs:
+        user = tx["user"]
+        if user not in balances:
+            balances[user] = 0.0
+        if tx["type"] == "DEPOSIT":
+            balances[user] += tx["amount"]
+        elif tx["type"] == "WITHDRAW":
+            balances[user] -= tx["amount"]
+    return balances
 
 def hw_3_5_apply_no_overdraft(txs: list[dict]) -> tuple[dict[str, float], list[int]]:
-    """Применить транзакции без ухода в минус, вернуть (balances, declined_ids)."""
-    # TODO: реализовать
-    pass
+    """Применяет транзакции без ухода в минус, вернуть (balances, declined_ids)."""
+    balances = {}
+    declined_ids = []
+    for tx in txs:
+        user = tx["user"]
+        if user not in balances:
+            balances[user] = 0.0
+        if tx["type"] == "DEPOSIT":
+            balances[user] += tx["amount"]
+        elif tx["type"] == "WITHDRAW":
+            if balances[user] >= tx["amount"]:
+                balances[user] -= tx["amount"]
+            else:
+                declined_ids.append(tx["id"])
+    return balances, declined_ids
 
 
 # ============================================================
